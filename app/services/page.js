@@ -2,8 +2,9 @@ import Image from 'next/image';
 import Icon from '@/components/Icon';
 import '../home-reference.css';
 import './services-reference.css';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Services', description: 'Load sourcing, broker communication, dispatch coordination, documentation, and domestic and bilingual U.S.–Canada carrier support.', alternates: { canonical: '/services' } };
+export const metadata = pageMeta({ title: 'Truck Dispatch & Carrier Support Services | Siranay', description: 'Load sourcing, broker communication, rate negotiation, dispatch coordination and paperwork support for U.S. owner-operators, small fleets and U.S.–Canada carriers.', path: '/services/' });
 
 function Flags() { return <span className="services-flags" aria-label="United States and Canada flags"><svg viewBox="0 0 32 22" aria-hidden="true"><path fill="#fff" d="M0 0h32v22H0z"/>{[0,3.38,6.76,10.14,13.52,16.9,20.28].map(y=><path key={y} fill="#c82032" d={`M0 ${y}h32v1.7H0z`}/>)}<path fill="#173b7a" d="M0 0h13v11.85H0z"/>{[2.2,5.2,8.2].map(y=>[2,5,8,11].map(x=><circle key={`${x}-${y}`} cx={x} cy={y} r=".55" fill="#fff"/>))}</svg><svg viewBox="0 0 32 22" aria-hidden="true"><path fill="#fff" d="M0 0h32v22H0z"/><path fill="#e21b2d" d="M0 0h7v22H0zM25 0h7v22h-7zM16 3l1.4 3.1 2.2-1.2-.3 2.3 2.4.6-1.8 1.7 1.2 2.2-3.3-.3L16 17l-1.8-5.6-3.3.3 1.2-2.2-1.8-1.7 2.4-.6-.3-2.3 2.2 1.2z"/></svg></span>; }
 function USMap({solid=false}) { return <svg className={`services-map ${solid?'solid':''}`} viewBox="0 0 64 44" aria-hidden="true"><path d="m3 9 7-2 2 2 7-1 7 3 8-1 4 3 8-1 4 4 7-2-2 7 4 4-5 2-1 7-5-2-4 5-5-2-4 4-5-4-4 1-3-5-6-1-2-5-6-1 1-6-3-4z"/></svg>; }

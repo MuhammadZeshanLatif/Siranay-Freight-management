@@ -3,8 +3,9 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import FAQ from '@/components/FAQ';
 import './home-reference.css';
+import { jsonLd, pageMeta } from '@/lib/seo';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = pageMeta({ title: 'Truck Dispatch Services for Owner-Operators | Siranay', description: 'Truck dispatch services for U.S. owner-operators and small fleets: load sourcing, broker rate negotiation, paperwork and bilingual U.S.–Canada cross-border support.', path: '/' });
 
 const steps = [
   ['document', 'Load Planning', 'We identify load opportunities that fit your equipment, route, schedule, and goals.'],
@@ -31,10 +32,10 @@ export default function HomePage() {
   return <div className="home-reference">
     <section className="home-hero">
       <div className="home-hero-inner">
-        <span className="home-kicker">PROFESSIONAL DISPATCH &amp; CARRIER SUPPORT</span>
+        <span className="home-kicker">TRUCK DISPATCH SERVICES FOR OWNER-OPERATORS</span>
         <h1>Keep Your Truck<br/><em>Moving.</em></h1>
         <p>Reliable dispatch and carrier support for owner-operators and small fleets, with specialized bilingual English/French support for U.S.–Canada cross-border operations.</p>
-        <div className="home-hero-actions"><Link href="/carrier-inquiry" className="home-gold-button">WORK WITH SIRANAY →</Link><Link href="/services" className="home-outline-button">LEARN MORE →</Link></div>
+        <div className="home-hero-actions"><Link href="/carrier-inquiry/" className="home-gold-button">WORK WITH SIRANAY →</Link><Link href="/services/" className="home-outline-button">LEARN MORE →</Link></div>
       </div>
     </section>
 
@@ -55,11 +56,12 @@ export default function HomePage() {
 
     <section className="home-partner">
       <div className="home-partner-photo"><Image src="/images/originals/original-7.webp" alt="Dispatch coordination and carrier support at a laptop" fill sizes="(max-width: 700px) 100vw, 52vw"/></div>
-      <div className="home-partner-copy"><span className="home-small-heading">ABOUT SIRANAY</span><h2>A Partner on the Road.<br/><em>Not Just a Dispatcher.</em></h2><p><strong>Siranay Freight Management</strong> was built to support the hardworking owner-operators and small fleets who keep North America moving. We provide reliable dispatch support, clear communication, and personalized service — with bilingual English/French support for U.S.–Canada operations.</p><Link href="/about" className="home-gold-button">LEARN MORE ABOUT SIRANAY →</Link></div>
+      <div className="home-partner-copy"><span className="home-small-heading">ABOUT SIRANAY</span><h2>A Partner on the Road.<br/><em>Not Just a Dispatcher.</em></h2><p><strong>Siranay Freight Management</strong> was built to support the hardworking owner-operators and small fleets who keep North America moving. We provide reliable dispatch support, clear communication, and personalized service — with bilingual English/French support for U.S.–Canada operations.</p><Link href="/about/" className="home-gold-button">LEARN MORE ABOUT SIRANAY →</Link></div>
     </section>
 
-    <section className="home-audience"><div className="home-wide"><div className="home-section-heading"><span>WHO WE SERVE</span><h2>Supporting the People Who Keep <em>America Moving.</em></h2></div><div className="home-audience-grid">{audiences.map(([title,description,src]) => <article className="home-audience-card" key={title}><div className="home-audience-photo"><Image src={src} alt={title} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="home-audience-content"><h3>{title}</h3><p>{description}</p><Link href="/carrier-inquiry">LEARN MORE →</Link></div></article>)}</div></div></section>
+    <section className="home-audience"><div className="home-wide"><div className="home-section-heading"><span>WHO WE SERVE</span><h2>Supporting the People Who Keep <em>America Moving.</em></h2></div><div className="home-audience-grid">{audiences.map(([title,description,src]) => <article className="home-audience-card" key={title}><div className="home-audience-photo"><Image src={src} alt={title} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="home-audience-content"><h3>{title}</h3><p>{description}</p><Link href="/carrier-inquiry/">LEARN MORE →</Link></div></article>)}</div></div></section>
 
-    <section className="home-faq"><div className="home-wide home-faq-inner"><div><span className="home-small-heading">FREQUENTLY ASKED QUESTIONS</span><h2>Got Questions? <em>We’ve Got Answers.</em></h2><p>Find quick answers to common questions about our dispatch services, paperwork, lanes, and support.</p><Link href="/carrier-inquiry" className="home-gold-button">CARRIER INQUIRY →</Link></div><FAQ items={homeFaqs}/></div></section>
+    <section className="home-faq"><div className="home-wide home-faq-inner"><div><span className="home-small-heading">FREQUENTLY ASKED QUESTIONS</span><h2>Got Questions? <em>We’ve Got Answers.</em></h2><p>Find quick answers to common questions about our dispatch services, paperwork, lanes, and support.</p><Link href="/carrier-inquiry/" className="home-gold-button">CARRIER INQUIRY →</Link></div><FAQ items={homeFaqs}/></div></section>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
   </div>;
 }

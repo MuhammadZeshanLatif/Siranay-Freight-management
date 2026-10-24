@@ -13,11 +13,11 @@ const topServices = [
 ];
 
 export function CoreServiceCards() {
-  return <div className="core-service-grid">{topServices.map(item=><article className="core-service-card" key={item.slug}><div className="service-image-wrap"><Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 33vw"/><span className="service-icon"><Icon name={item.icon} size={25}/></span></div><h3>{item.title}</h3><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul><Link href={`/services/${item.slug}`} className="text-link">Learn more →</Link></article>)}</div>
+  return <div className="core-service-grid">{topServices.map(item=><article className="core-service-card" key={item.slug}><div className="service-image-wrap"><Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 33vw"/><span className="service-icon"><Icon name={item.icon} size={25}/></span></div><h3>{item.title}</h3><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul><Link href={`/services/${item.slug}/`} className="text-link">Learn more →</Link></article>)}</div>
 }
 
 export function DetailedServiceCards({ home = false }) {
   const icons = ['truck','document','dollar','chat','route','globe'];
   const selected = home ? services.slice(0,6) : [services[0],services[1],services[2],services[5]];
-  return <div className={home ? 'home-service-grid' : 'detailed-service-grid'}>{selected.map((item,index)=><article className={home ? 'home-service-card' : 'detailed-service-card'} key={item.slug}>{home ? <span className="service-tile-icon"><Icon name={icons[index]} size={38}/></span> : <div className="detail-img"><Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 24vw"/></div>}<div className="detail-content"><h3>{item.title}</h3><p>{item.summary}</p><Link href={`/services/${item.slug}`} className={home ? 'text-link' : 'btn btn-gold btn-small'}>Learn More →</Link></div></article>)}</div>
+  return <div className={home ? 'home-service-grid' : 'detailed-service-grid'}>{selected.map((item,index)=><article className={home ? 'home-service-card' : 'detailed-service-card'} key={item.slug}>{home ? <span className="service-tile-icon"><Icon name={icons[index]} size={38}/></span> : <div className="detail-img"><Image src={item.image} alt={item.title} fill sizes="(max-width:768px) 100vw, 24vw"/></div>}<div className="detail-content"><h3>{item.title}</h3><p>{item.summary}</p><Link href={`/services/${item.slug}/`} className={home ? 'text-link' : 'btn btn-gold btn-small'}>Learn More →</Link></div></article>)}</div>
 }

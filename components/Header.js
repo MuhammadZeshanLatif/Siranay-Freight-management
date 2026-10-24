@@ -21,12 +21,12 @@ export default function Header() {
           <Icon name={open ? 'close' : 'menu'} size={28} />
         </button>
         <nav id="main-navigation" className={`main-nav ${open ? 'open' : ''}`}>
-          {nav.filter((item) => item.href !== '/contact').map((item) => (
-            <Link key={item.href} href={item.href} className={pathname === item.href ? 'active' : ''} onClick={() => setOpen(false)}>
+          {nav.filter((item) => item.href !== '/contact/').map((item) => (
+            <Link key={item.href} href={item.href} className={pathname === (item.href.replace(/\/$/, '') || '/') || (item.href === '/blog/' && pathname.startsWith('/blog')) ? 'active' : ''} onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           ))}
-          <Link href="/carrier-inquiry" className="btn btn-gold nav-cta" onClick={() => setOpen(false)}>Get in Touch →</Link>
+          <Link href="/carrier-inquiry/" className="btn btn-gold nav-cta" onClick={() => setOpen(false)}>Get in Touch →</Link>
         </nav>
       </div>
     </header>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Hero({ eyebrow, title, accent, text, image = '/images/hero-truck.webp', primary = 'Work With Siranay', primaryHref = '/carrier-inquiry', secondary = 'Learn More', secondaryHref = '/services', compact = false, className = '' }) {
+export default function Hero({ eyebrow, title, accent, text, image = '/images/hero-truck.webp', primary = 'Work With Siranay', primaryHref = '/carrier-inquiry/', secondary = 'Learn More', secondaryHref = '/services/', compact = false, className = '' }) {
   const pieces = title.split('{accent}');
   return (
     <section className={`hero ${compact ? 'hero-compact' : ''} ${className}`}  style={{ '--hero-image': `url(${image})` }}>

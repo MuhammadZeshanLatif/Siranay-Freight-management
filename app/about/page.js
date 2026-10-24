@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Icon from '@/components/Icon';
 import './about-reference.css';
-export const metadata = { title:'About', description:'Meet Simone Harris and the team behind Siranay Freight Management.', alternates:{canonical:'/about'} };
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta({ title: 'About Siranay Freight Management | Our Dispatch Team', description: 'Meet founder Simone Harris and the bilingual English/French dispatch team supporting U.S. owner-operators, small fleets and U.S.–Canada cross-border carriers.', path: '/about/' });
 const values=[['users','Team Support','You get a team, not just one dispatcher.'],['chat','Bilingual Communication','English and French speaking team members.'],['handshake','Reliable Service','Organized support and clear communication.'],['shield','Continuity','Your operation stays supported, even when one team member is unavailable.']];
 export default function AboutPage(){return <main className="about-reference">
 <section className="about-ref-hero"><div className="about-ref-wide"><span className="about-ref-eyebrow">ABOUT SIRANAY</span><h1>Built on Experience.<br/><em>Built for Carriers.</em></h1><p>Siranay Freight Management LLC provides professional dispatch and carrier support for owner-operators and small fleets throughout the United States, with specialized bilingual English/French support for carriers operating U.S.–Canada cross-border lanes.</p><p>Our approach is simple: reliable communication, organized dispatch support, and a team that understands the importance of keeping your operation moving.</p></div></section>

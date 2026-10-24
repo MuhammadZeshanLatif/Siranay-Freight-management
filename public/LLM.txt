@@ -1,26 +1,28 @@
 # Siranay Freight Management LLC
 
-Siranay Freight Management LLC provides dispatch and carrier support for owner-operators and small fleets operating in the United States and Canada.
+> Truck dispatch and carrier support for U.S. owner-operators and small fleets, with bilingual English/French support for carriers running U.S.–Canada cross-border lanes. Founded by Simone Harris.
 
 ## Core pages
-- https://siranayfreight.com/
-- https://siranayfreight.com/services
-- https://siranayfreight.com/about
-- https://siranayfreight.com/carrier-inquiry
-- https://siranayfreight.com/contact
+- [Home](https://siranayfreight.com/): truck dispatch services for owner-operators and small fleets
+- [Services](https://siranayfreight.com/services/): load sourcing, broker communication, rate negotiation, dispatch coordination and paperwork
+- [About](https://siranayfreight.com/about/): founder Simone Harris and the bilingual dispatch team
+- [Carrier Inquiry](https://siranayfreight.com/carrier-inquiry/): how carriers apply for dispatch support
+- [Contact](https://siranayfreight.com/contact/)
+- [Blog](https://siranayfreight.com/blog/): guides for owner-operators on dispatch, brokers, rates and cross-border freight
 
-## Main services
-- Dispatch Services
-- Load Sourcing & Coordination
-- Broker Communication & Negotiation
-- Route Coordination
-- Carrier Setup Assistance
-- Billing & Invoicing Support
-- Ongoing Carrier Support
-- U.S.–Canada Cross-Border Support
-- Bilingual English/French Communication
-- Small Fleet Support
+## Services
+- [Dispatch Services](https://siranayfreight.com/services/dispatch-services/)
+- [Load Sourcing & Coordination](https://siranayfreight.com/services/load-sourcing-coordination/)
+- [Broker Communication](https://siranayfreight.com/services/broker-communication/)
+- [Route Coordination](https://siranayfreight.com/services/route-coordination/)
+- [Carrier Setup Assistance](https://siranayfreight.com/services/carrier-setup-assistance/)
+- [Billing & Invoicing Support](https://siranayfreight.com/services/billing-invoicing-support/)
+- [Ongoing Carrier Support](https://siranayfreight.com/services/carrier-support/)
+- [U.S.–Canada Cross-Border Support](https://siranayfreight.com/services/cross-border-support/)
+- [Bilingual English/French Communication](https://siranayfreight.com/services/bilingual-communication/)
+- [Small Fleet Support](https://siranayfreight.com/services/small-fleet-support/)
 
 ## Contact
-Email: info@siranayfreight.com
-Service area: United States and Canada
+- Email: dispatch@siranayfreight.com
+- Service area: United States and Canada
+- Languages: English and French

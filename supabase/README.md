@@ -1,15 +1,41 @@
 # Supabase setup
-1. Run `supabase/setup.sql` in Supabase SQL Editor.
-2. In Authentication > Users > Add user, create and confirm this admin:
-   Email: admin@siranayfreight.com
-   Temporary password: Siranay!Setup2026#47
-   This is a suggested setup credential, not a hardcoded app login. Replace the temporary password before production.
-3. Run `supabase/register-admin.sql` to allow this user's UUID to access the admin dashboard. Ordinary signed-in users cannot read submissions.
-4. Add the project URL and publishable/anon key using the variable names in `.env.example` to `.env.local` and Vercel environment settings. Never use a secret/service-role key in NEXT_PUBLIC variables.
-5. Restart locally; rebuild/redeploy on Vercel because the site is statically exported. Open `/admin/` and sign in with your Supabase user.
-6. Submit one Carrier Inquiry and Contact form; verify both appear in admin. Verify a non-admin cannot read either table. Test updating status and notes, signing out, and expiry handling.
 
-Until configuration is supplied, public forms show an honest setup error and retain entered details. `/admin/` offers a clearly labeled sample-data preview without granting database access. Real submission and login verification require your Supabase project.
+Admin panel: **`/admin`** (Dashboard, Blog Posts, Carrier Inquiries, Contact Messages).
 
-Public submissions have insert-only column grants and RLS. Administrators can read records and update only status/notes. Deletion is not exposed. Consider CAPTCHA/rate limiting before sharing the forms widely; anonymous submission endpoints otherwise permit spam.
+## 1. Tables, security and image bucket (once)
 
+Supabase Dashboard → **SQL Editor → New query** → paste all of `supabase/schema.sql` → **Run**.
+
+It creates `admin_users`, `carrier_inquiries`, `contact_messages`, `blog_posts` and the `blog-images` storage bucket, plus RLS policies. It is safe to re-run, and it upgrades the tables from the older `setup.sql` without losing data.
+
+## 2. Admin login (once)
+
+1. **Authentication → Users → Add user**: email `admin@siranayfreight.com` (or your own), a strong password, and tick "Auto confirm user".
+2. Set the email and role at the top of `supabase/register-admin.sql`, then run it in the SQL Editor. Run it once per admin.
+   - `full`: sees everything, including Blog Posts.
+   - `contacts`: sees Dashboard, Carrier Inquiries and Contact Messages only. The blog is hidden and blocked in the database too.
+
+Only users listed in `admin_users` can open the admin. Also turn off **Authentication → Sign In / Providers → Allow new users to sign up**, because nobody needs to sign up on this site.
+
+## 3. Keys
+
+**Project Settings → API**: copy the **Project URL** and the **anon / publishable** key into `.env`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...  (old anon key name NEXT_PUBLIC_SUPABASE_ANON_KEY also works)
+```
+
+Never use the `service_role` / secret key here. These values are baked into the site when it builds, so run `npm run build` again after you change them and upload the new `out/` folder. If you deploy on Vercel or Netlify, add the same two variables in their environment settings.
+
+## 4. First blog post (once)
+
+Run `supabase/first-blog-post.sql` in the SQL Editor. It publishes "How Much Does a Truck Dispatcher Charge?" (source: `content/blog/how-much-does-a-truck-dispatcher-charge.md`, images in `public/images/blog/`). It then shows in `/admin` → Blog Posts like any other post. After editing the Markdown file, run `node scripts/build-blog-seed.cjs` to regenerate the SQL.
+
+## How it works
+
+- **Forms**: Carrier Inquiry → `carrier_inquiries`, Contact → `contact_messages`. The public site can only insert rows. It cannot read them.
+- **Admin**: view, search, filter by status, change status, open details, edit, delete, and add entries by hand. Internal notes are only visible in the admin.
+- **Blog**: Save draft (hidden), Publish now, or Schedule (it goes live by itself at that time, no cron job needed). You can write in Markdown or HTML, or import a `.md` / `.html` file. Images are converted to WebP and uploaded to the `blog-images` bucket.
+- **Blog on the site**: `/blog` loads live posts from Supabase, so a new post shows up straight away. Post pages that were live at build time are prerendered with full SEO. A post published after the last build still opens through the 404 fallback, but you should rebuild and redeploy now and then so new posts get proper static pages and are added to the sitemap.
+- **Apache / Hostinger**: `public/.htaccess` points 404s at `/404.html`, which the fallback needs.

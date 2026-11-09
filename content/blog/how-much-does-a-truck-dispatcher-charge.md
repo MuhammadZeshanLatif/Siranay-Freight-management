@@ -54,7 +54,7 @@ Factoring is a separate cost. If your dispatcher pushes a specific factoring com
 
 Not automatically. Ten percent is the high end of normal, and it can be fair for specialized freight, a truck that needs a lot of hands-on coordination, or a brand-new authority that brokers won't touch without someone vouching and chasing paperwork. It's expensive for a single dry van running the same lanes every week.
 
-The better test is what you'd earn without the dispatcher. If self-dispatching costs you a day a week in calls and dead time, and a dispatcher fills that day with a paid load, even 10% can come out ahead. If you already have steady brokers and good lanes, you probably need far less help, and you should pay accordingly.
+The better test is what you'd earn without the dispatcher. We work through that math in [is a truck dispatcher worth it](/blog/is-a-truck-dispatcher-worth-it/). If self-dispatching costs you a day a week in calls and dead time, and a dispatcher fills that day with a paid load, even 10% can come out ahead. If you already have steady brokers and good lanes, you probably need far less help, and you should pay accordingly.
 
 ## Red Flags Before You Sign
 
@@ -66,11 +66,11 @@ Most dispatchers are honest. A few patterns show up again and again with the one
 4. They pressure you to take loads you've declined, or book without your approval.
 5. They can't tell you which brokers they've worked with on your lanes.
 
-The money question matters for a legal reason too. In June 2023, the FMCSA published final guidance (88 FR 39368) saying a dispatch service can be treated as either a broker or a carrier's bona fide agent, depending on what it actually does. A written agreement that has the dispatcher working only for you, not for shippers, and not handling the freight money, keeps the relationship on the right side of that line. A dispatcher acting like a broker without broker authority is a risk you don't need.
+The money question matters for a legal reason too. In June 2023, the FMCSA published final guidance (88 FR 39368) saying a dispatch service can be treated as either a broker or a carrier's bona fide agent, depending on what it actually does. A written agreement that has the dispatcher working only for you, not for shippers, and not handling the freight money, keeps the relationship on the right side of that line. A dispatcher acting like a broker without broker authority is a risk you don't need. See [freight broker vs dispatcher](/blog/freight-broker-vs-dispatcher/) and [what a dispatch agreement should include](/blog/truck-dispatch-agreement/).
 
 ## Questions to Ask Any Dispatch Service
 
-Bring this list to every call, ours included:
+Bring this list to every call, ours included (our [guide to choosing a dispatch company](/blog/how-to-choose-a-truck-dispatch-company/) has the full version):
 
 1. What is the all-in cost per load or per week, including every monthly and setup fee?
 2. Do I approve every load before it's booked?

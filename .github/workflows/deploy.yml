@@ -4,9 +4,13 @@ on:
   push:
     branches:
       - master
-  # Daily rebuild so blog posts published from /admin get their static page and sitemap entry.
+  # Supabase calls this when a blog post is published, updated or unpublished
+  # (supabase/auto-deploy-on-publish.sql), so the post gets its static page within minutes.
+  repository_dispatch:
+    types: [blog-changed]
+  # Backup rebuild every 6 hours, which also picks up scheduled posts that have gone live.
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '15 */6 * * *'
   workflow_dispatch:
 
 concurrency:

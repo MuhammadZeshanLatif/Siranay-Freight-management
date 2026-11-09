@@ -19,8 +19,6 @@ export const metadata = {
   twitter: { card: 'summary_large_image', images: ['/images/hero-full-reference.webp'] }
 };
 
-// The phone number in lib/site.js is still a placeholder; keep it out of structured data until it is real.
-const hasRealPhone = !/000\)?[\s-]*000/.test(site.phone);
 
 const siteSchema = {
   '@context': 'https://schema.org',
@@ -34,7 +32,7 @@ const siteSchema = {
       logo: { '@type': 'ImageObject', url: `${site.url}/images/logo-header.png` },
       image: `${site.url}/images/hero-full-reference.webp`,
       email: site.email,
-      ...(hasRealPhone ? { telephone: site.phone } : {}),
+      telephone: site.phone,
       description: site.description,
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Canada' }],
       knowsLanguage: ['en', 'fr'],

@@ -32,6 +32,15 @@ Never use the `service_role` / secret key here. These values are baked into the 
 
 Run `supabase/first-blog-post.sql` in the SQL Editor. It publishes "How Much Does a Truck Dispatcher Charge?" (source: `content/blog/how-much-does-a-truck-dispatcher-charge.md`, images in `public/images/blog/`). It then shows in `/admin` → Blog Posts like any other post. After editing the Markdown file, run `node scripts/build-blog-seed.cjs` to regenerate the SQL.
 
+## 5. Auto-deploy when a post is published (once)
+
+Open `supabase/auto-deploy-on-publish.sql`, follow the steps at the top to create a GitHub fine-grained token (Contents: Read and write, this repo only), paste it in, and Run. From then on, publishing, updating a live post, or unpublishing triggers the GitHub "Build & Deploy to Hostinger" workflow, so the post gets its static page within a few minutes. The workflow also runs every 6 hours, which picks up scheduled posts.
+
+Until that rebuild finishes, the post is still reachable: Hostinger serves `/blog/<slug>/` through the live-article page (status 200), and `/sitemap.xml` (via `sitemap.php`) already lists every live post.
+
+## 6. Blog articles as drafts
+
+Articles live in `content/blog/*.md` (front matter + Markdown). `npm run blog:drafts` uploads them to Supabase as drafts, the same way the admin's "Save draft" does (needs `BLOG_EDITOR_EMAIL` / `BLOG_EDITOR_PASSWORD` of a full admin in `.env.local`). Published posts are never changed. Publish each one from `/admin` → Blog Posts; the publish date is the moment you click Publish.
 ## How it works
 
 - **Forms**: Carrier Inquiry → `carrier_inquiries`, Contact → `contact_messages`. The public site can only insert rows. It cannot read them.

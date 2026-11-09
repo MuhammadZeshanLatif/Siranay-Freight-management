@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/write-sitemap-php.cjs",
     "start": "next start",
     "lint": "next lint",
-    "blog:publish": "node scripts/publish-blog.mjs"
+    "blog:publish": "node scripts/publish-blog.mjs",
+    "blog:drafts": "node scripts/upload-blog-drafts.mjs",
+    "blog:order": "node scripts/order-drafts.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

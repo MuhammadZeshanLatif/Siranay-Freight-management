@@ -13,10 +13,21 @@ export default function LivePostFallback() {
     const slug = window.location.pathname.match(/^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
     if (!slug) return;
     setState({ kind: 'loading' });
+    const setMeta = (selector, create, attr, value) => {
+      let el = document.head.querySelector(selector);
+      if (!el) { el = create(); document.head.appendChild(el); }
+      el.setAttribute(attr, value);
+    };
     Promise.all([fetchLivePostBySlug(slug), fetchLivePosts()]).then(([post, related]) => {
-      if (!post) { setState({ kind: 'missing' }); return; }
+      if (!post) {
+        // Unknown slug served by the live-article shell: keep it out of search results.
+        setMeta('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' }), 'content', 'noindex');
+        setState({ kind: 'missing' });
+        return;
+      }
       document.title = post.seoTitle || `${post.title} | Siranay`;
-      document.querySelector('meta[name="description"]')?.setAttribute('content', post.seoDescription || post.excerpt);
+      setMeta('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }), 'content', post.seoDescription || post.excerpt);
+      setMeta('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', post.canonicalUrl || `${window.location.origin}/blog/${post.slug}/`);
       document.querySelector('meta[name="robots"]')?.remove();
       setState({ kind: 'post', post, related });
     });

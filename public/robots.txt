@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /blog/live-article/
 
 Sitemap: https://siranayfreight.com/sitemap.xml

@@ -1,8 +1,22 @@
 # Apache / Hostinger settings for the static Next.js export.
 
-# Unknown URLs get the Next.js 404 page. New blog posts published after the last
-# build load from Supabase on this page until the next deploy prerenders them.
+# Unknown URLs get the Next.js 404 page.
 ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Live sitemap: the static sitemap.xml from the last build plus any blog posts
+  # published since (see scripts/write-sitemap-php.cjs).
+  RewriteCond %{DOCUMENT_ROOT}/sitemap.php -f
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+  # Blog posts published after the last build: serve the live-article shell (status 200),
+  # which loads the post from Supabase until the next deploy prerenders it.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/([a-z0-9]+(-[a-z0-9]+)*)/?$ /blog/live-article/index.html [L]
+</IfModule>
 
 # Gzip compression
 <IfModule mod_deflate.c>
@@ -24,7 +38,7 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|php)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"

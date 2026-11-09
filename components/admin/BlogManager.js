@@ -35,6 +35,7 @@ export default function BlogManager({ onPostsChange }) {
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [scheduleAt, setScheduleAt] = useState('');
   const [previewPost, setPreviewPost] = useState(null);
+  const [loaded, setLoaded] = useState(false);
   const importInput = useRef(null);
 
   async function load() {
@@ -45,6 +46,8 @@ export default function BlogManager({ onPostsChange }) {
       onPostsChange?.(rows);
     } catch (error) {
       setSetupError(error.message);
+    } finally {
+      setLoaded(true);
     }
   }
 
@@ -270,7 +273,7 @@ export default function BlogManager({ onPostsChange }) {
             <table className="bm-admin-table">
               <thead><tr><th>Title</th><th>Status</th><th>Category</th><th>Public URL</th><th>Publish date</th><th>Updated</th><th>Actions</th></tr></thead>
               <tbody>
-                {visible.length === 0 && <tr><td colSpan={7} className="bm-admin-empty">{posts.length === 0 ? 'No saved articles yet. Click "New article" to write one.' : 'No articles in this view.'}</td></tr>}
+                {visible.length === 0 && <tr><td colSpan={7} className="bm-admin-empty">{!loaded ? 'Loading articles…' : posts.length === 0 ? 'No saved articles yet. Click "New article" to write one.' : 'No articles in this view.'}</td></tr>}
                 {visible.map((p) => {
                   const s = postState(p);
                   return (

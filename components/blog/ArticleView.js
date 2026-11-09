@@ -28,8 +28,20 @@ const ICON = {
 
 // Article page in the same structure as the bail-bond magazine layout:
 // back link · [TOC | article card | sidebar], breadcrumb, meta row, hero, body, tags + share, prev/next.
+// Links to /blog/<slug>/ posts that aren't live yet (drafts, scheduled) render as plain text,
+// so articles can link to each other before they're all published.
+function unlinkDeadBlogLinks(html, liveSlugs) {
+  return html.replace(/<a href="(?:https?:\/\/[^"/]+)?\/blog\/([a-z0-9-]+)\/?(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g,
+    (link, slug, text) => (liveSlugs.has(slug) ? link : text));
+}
+
+const DAY = 86400000;
+
 export default function ArticleView({ post, related = [] }) {
-  const { html, toc, faqs } = renderArticle(post.content);
+  const rendered = renderArticle(post.content);
+  const { toc, faqs } = rendered;
+  const html = unlinkDeadBlogLinks(rendered.html, new Set([post.slug, ...related.map((p) => p.slug)]));
+  const showUpdated = post.updatedAt && Date.parse(post.updatedAt) - Date.parse(post.publishedAt) > DAY;
   const hero = post.image || DEFAULT_BLOG_IMAGE;
   const founder = isFounder(post.author);
   const url = `${SITE_ORIGIN}${blogPath(post.slug)}`;
@@ -62,7 +74,7 @@ export default function ArticleView({ post, related = [] }) {
                 <span className="bm-meta-item">By <strong>{post.author}</strong></span>
                 {post.publishedAt && <span className="bm-meta-item"><Icon d={ICON.calendar} /><time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time></span>}
                 <span className="bm-meta-item"><Icon d={ICON.clock} />{readMinutes(post.content)} min read</span>
-                {post.updatedAt && <span className="bm-meta-item bm-meta-item--updated"><Icon d={ICON.updated} />Updated: <time dateTime={post.updatedAt}>{formatPostDate(post.updatedAt)}</time></span>}
+                {showUpdated && <span className="bm-meta-item bm-meta-item--updated"><Icon d={ICON.updated} />Updated: <time dateTime={post.updatedAt}>{formatPostDate(post.updatedAt)}</time></span>}
               </div>
 
               <div className="bm-hero-image-wrap">

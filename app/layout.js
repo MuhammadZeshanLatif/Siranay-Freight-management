@@ -37,13 +37,10 @@ const siteSchema = {
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Canada' }],
       knowsLanguage: ['en', 'fr'],
       founder: { '@type': 'Person', name: 'Simone Harris', jobTitle: 'Founder', url: `${site.url}/about/` },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer service',
-        email: site.email,
-        availableLanguage: ['English', 'French'],
-        areaServed: ['US', 'CA']
-      },
+      contactPoint: [
+        { '@type': 'ContactPoint', contactType: 'carrier and business inquiries', telephone: '+1-302-899-8809', email: site.email, availableLanguage: ['English', 'French'], areaServed: 'US' },
+        { '@type': 'ContactPoint', contactType: 'toll-free support', telephone: '+1-888-811-4555', email: site.email, availableLanguage: ['English', 'French'], areaServed: 'CA' }
+      ],
       sameAs: [site.facebook]
     },
     {

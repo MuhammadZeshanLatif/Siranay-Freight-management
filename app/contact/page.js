@@ -4,7 +4,7 @@ import Icon from '@/components/Icon';
 import { site } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
 
-export const metadata = pageMeta({ title: 'Contact Siranay | Truck Dispatch & Carrier Support', description: 'Contact Siranay Freight Management about truck dispatch, carrier support, bilingual English/French communication and U.S.–Canada cross-border lanes.', path: '/contact/' });
+export const metadata = pageMeta({ title: 'Contact Siranay | Truck Dispatch & Carrier Support', description: 'Contact Siranay Freight Management for truck dispatch and carrier support. Reach our team by phone or email about U.S. and U.S.–Canada freight operations.', path: '/contact/' });
 
 export default function ContactPage(){return <>
   <Hero compact eyebrow="CONTACT SIRANAY" title="Let's Talk About Your {accent}" accent="Operation." text="Have questions about dispatch, carrier support, or U.S.–Canada cross-border operations? Send us a message and we'll follow up." image="/images/hero-truck.webp" primary="Carrier Inquiry" primaryHref="/carrier-inquiry/" secondary="View Services" secondaryHref="/services/"/>

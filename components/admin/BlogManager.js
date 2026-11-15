@@ -360,10 +360,10 @@ export default function BlogManager({ onPostsChange }) {
               <details open className="bm-admin-details">
                 <summary>Search and social preview</summary>
                 <div className="bm-admin-row">
-                  <label>SEO title <small className={seoTitle.length > 60 ? 'bad' : 'ok'}>{seoTitle.length}/60</small>
+                  <label>SEO title <small className={seoTitle.length < 49 || seoTitle.length > 59 ? 'bad' : 'ok'}>{seoTitle.length} (aim 49–59)</small>
                     <input maxLength={180} placeholder={post.title} value={post.seoTitle} onChange={(e) => edit('seoTitle', e.target.value)} />
                   </label>
-                  <label>SEO description <small className={seoDescription.length < 120 || seoDescription.length > 160 ? 'bad' : 'ok'}>{seoDescription.length} (aim 120–160)</small>
+                  <label>SEO description <small className={seoDescription.length < 149 || seoDescription.length > 159 ? 'bad' : 'ok'}>{seoDescription.length} (aim 149–159)</small>
                     <textarea maxLength={500} rows={3} placeholder={post.excerpt} value={post.seoDescription} onChange={(e) => edit('seoDescription', e.target.value)} />
                   </label>
                   <label>Primary keyword

@@ -9,7 +9,49 @@ import FAQ from '@/components/FAQ';
 import { services, site } from '@/lib/site';
 import { ORG_ID, breadcrumbSchema, jsonLd, pageMeta } from '@/lib/seo';
 
-const serviceDescription = (service) => (service.summary.length < 120 ? `${service.summary} For U.S. owner-operators and small fleets.` : service.summary);
+const serviceSeo = {
+  'dispatch-services': {
+    title: 'Truck Dispatch Services for Owner-Operators | Siranay',
+    description: 'Get truck dispatch support for owner-operators and small fleets. Siranay helps source loads, speak with brokers, coordinate appointments, and manage paperwork.'
+  },
+  'carrier-setup-assistance': {
+    title: 'Carrier Setup Assistance for New Truckers | Siranay',
+    description: 'Get organized for freight work with carrier setup help. Siranay assists with broker packets, paperwork, operating preferences, and practical onboarding steps.'
+  },
+  'billing-invoicing-support': {
+    title: 'Trucking Billing & Invoicing Support Services | Siranay',
+    description: 'Keep freight paperwork organized with billing and invoicing support. We help track load documents, invoice details, and payment follow-up for your operation.'
+  },
+  'broker-communication': {
+    title: 'Broker Communication for Truck Carriers | Siranay',
+    description: 'Stay informed on every load. Siranay supports broker and shipper communication, confirms details, helps with rate conversations, and follows up during trips.'
+  },
+  'route-coordination': {
+    title: 'Freight Route & Appointment Coordination | Siranay',
+    description: 'Plan freight routes and appointments with practical dispatch support. We help coordinate pickup windows, delivery timing, equipment needs, and preferred lanes.'
+  },
+  'cross-border-support': {
+    title: 'U.S.–Canada Cross-Border Dispatch Support | Siranay',
+    description: 'Move freight across U.S.–Canada lanes with bilingual English/French carrier support, documentation coordination, broker communication, and trip follow-up.'
+  },
+  'load-sourcing-coordination': {
+    title: 'Freight Load Sourcing for Owner-Operators | Siranay',
+    description: 'Find freight opportunities aligned with your equipment, preferred lanes, schedule, and goals. Siranay supports load sourcing and broker coordination.'
+  },
+  'carrier-support': {
+    title: 'Ongoing Truck Carrier Support & Dispatch | Siranay',
+    description: 'Get ongoing carrier support from pickup to delivery. Siranay helps with appointment updates, broker communication, load changes, and routine follow-up.'
+  },
+  'bilingual-communication': {
+    title: 'Bilingual Freight Communication Services | Siranay',
+    description: 'Keep U.S.–Canada freight moving with English and French communication support for carriers, drivers, brokers, and customers on both sides of the border.'
+  },
+  'small-fleet-support': {
+    title: 'Truck Dispatch Support for Small Fleets | Siranay',
+    description: 'Support your growing trucking fleet with dispatch coordination, broker communication, load planning, paperwork organization, and responsive trip follow-up.'
+  }
+};
+const serviceDescription = (service) => serviceSeo[service.slug].description;
 
 export function generateStaticParams(){ return services.map(s=>({slug:s.slug})); }
 
@@ -17,7 +59,7 @@ export async function generateMetadata({params}){
   const { slug } = await params;
   const service = services.find(s=>s.slug===slug);
   if(!service) return {};
-  return pageMeta({ title:`${service.title} for Owner-Operators | Siranay`, description:serviceDescription(service), path:`/services/${service.slug}/`, image:{ url:service.image, alt:service.title } });
+  return pageMeta({ title: serviceSeo[slug].title, description: serviceDescription(service), path:`/services/${service.slug}/`, image:{ url:service.image, alt:service.title } });
 }
 
 const content = {

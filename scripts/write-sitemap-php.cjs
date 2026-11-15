@@ -1,7 +1,8 @@
 // Runs after `next build`. Writes out/sitemap.php, which Apache serves for /sitemap.xml
 // (see public/.htaccess). It takes the static sitemap.xml from the build and syncs the
-// blog entries with Supabase on every request: posts published since the last build are
-// added, unpublished ones are dropped. If Supabase can't be reached, the static file is served.
+// blog entries with Supabase on every request: unpublished ones are dropped.
+// Newly published posts enter the sitemap after a deploy prerenders their SEO metadata.
+// If Supabase can't be reached, the static file is served.
 const fs = require('fs');
 const path = require('path');
 
@@ -44,12 +45,8 @@ $xml = preg_replace_callback('#<url>\\s*<loc>' . preg_quote($site, '#') . '/blog
   if (isset($live[$m[1]])) { unset($live[$m[1]]); return $m[0]; }
   return '';
 }, $static);
-// Add posts published since the build.
-$extra = '';
-foreach ($live as $slug => $modified) {
-  $extra .= "<url>\\n<loc>{$site}/blog/{$slug}/</loc>\\n<lastmod>" . htmlspecialchars(date('c', strtotime($modified))) . "</lastmod>\\n<changefreq>monthly</changefreq>\\n<priority>0.7</priority>\\n</url>\\n";
-}
-echo str_replace('</urlset>', $extra . '</urlset>', $xml);
+// Only prerendered posts belong in the sitemap; the fallback shell has noindex.
+echo $xml;
 `;
 fs.writeFileSync(path.join(out, 'sitemap.php'), php);
-console.log('Wrote out/sitemap.php (live blog entries from Supabase)');
+console.log('Wrote out/sitemap.php (prerendered blog entries verified against Supabase)');

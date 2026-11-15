@@ -5,7 +5,7 @@ import FAQ from '@/components/FAQ';
 import './home-reference.css';
 import { jsonLd, pageMeta } from '@/lib/seo';
 
-export const metadata = pageMeta({ title: 'Truck Dispatch Services for Owner-Operators | Siranay', description: 'Truck dispatch services for U.S. owner-operators and small fleets: load sourcing, broker rate negotiation, paperwork and bilingual U.S.–Canada cross-border support.', path: '/' });
+export const metadata = pageMeta({ title: 'Truck Dispatch Services for Owner-Operators | Siranay', description: 'Truck dispatch for U.S. owner-operators and small fleets. Get help with load sourcing, broker communication, paperwork, and bilingual U.S.–Canada support.', path: '/' });
 
 const steps = [
   ['document', 'Load Planning', 'We identify load opportunities that fit your equipment, route, schedule, and goals.'],
@@ -51,6 +51,23 @@ export default function HomePage() {
       <div className="home-wide">
         <div className="home-section-heading"><span>HOW SIRANAY WORKS</span><h2>You Drive. <em>We Dispatch.</em></h2><p>We handle the communication, coordination, and logistics so you can focus on the road ahead.</p></div>
         <div className="home-steps">{steps.map(([icon,title,description], index) => <div className="home-step" key={title}><div className="home-step-top"><b>{String(index + 1).padStart(2,'0')}</b><Icon name={icon} size={34}/></div><h3>{title}</h3><p>{description}</p></div>)}</div>
+      </div>
+    </section>
+
+    <section className="home-video" aria-labelledby="home-video-heading">
+      <div className="home-wide home-video-inner">
+        <div className="home-video-copy">
+          <span className="home-small-heading">MEET SIRANAY</span>
+          <h2 id="home-video-heading">You Drive. <em>We Dispatch.</em></h2>
+          <p>See how Siranay supports owner-operators and small fleets with dispatch coordination, clear communication, and help across U.S.–Canada lanes.</p>
+          <Link href="/carrier-inquiry/" className="home-gold-button">WORK WITH SIRANAY →</Link>
+        </div>
+        <div className="home-video-frame">
+          <video controls playsInline preload="none" poster="/images/siranay-video-poster.webp" aria-label="Siranay Freight Management introduction video">
+            <source src="/videos/siranay-introduction.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
       </div>
     </section>
 

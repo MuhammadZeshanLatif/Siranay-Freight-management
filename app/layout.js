@@ -10,6 +10,7 @@ export const metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Truck Dispatch Services for Owner-Operators | Siranay', template: '%s | Siranay Freight Management' },
   description: site.description,
+  verification: { google: '3f7M4pByVwUT_0FKYFO-xG3VuSdR84Sk02zZ9GNxsuk' },
   openGraph: {
     type: 'website',
     siteName: site.name,
